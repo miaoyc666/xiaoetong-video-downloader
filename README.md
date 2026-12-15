@@ -147,6 +147,29 @@ python main.py --verbose
 | cookie | 小鹅通web端的Cookie | 浏览器开发者工具中获取 |
 | product_id | 课程唯一标识 | 课程链接URL中获取，如 `https://...xet.citv.cn/p/course/column/p_608baa19e4b071a81eb6ebbc` 中的 `p_608baa19e4b071a81eb6ebbc` |
 | download_dir | 下载目录 | 可选，默认为 `download` |
+| number_prefix | 输出文件名是否加两位序号前缀 | 可选，默认 `false`；大专栏含多个子专栏时建议开启以保持顺序 |
+| concurrency | ts 分片并发下载线程数 | 可选，默认 `8` |
+
+### 大专栏（big_column）支持
+
+链接形如 `https://<app_id>.h5.xiaoeknow.com/p/course/big_column/p_xxx` 的课程是「大专栏」，
+其下挂若干子专栏，视频资源在子专栏里。普通专栏接口 `xe.course.business.column.items.get/2.0.0`
+对大专栏 ID 会返回 `total: 0`，因此需要先调用 `xe.course.business.topic.items.get/2.0.0`
+取子专栏列表，再逐个展开。本工具会自动识别课程类型，无需额外配置。
+
+```bash
+# 先查看识别出的课程目录（大专栏会展开子专栏）
+python main.py --list
+
+# 确认无误后下载
+python main.py
+```
+
+### 已知环境要点
+
+- m3u8 分片为 AES-128 加密，密钥 URL 会被下载到本地并改写进 `video.m3u8`，合并阶段全程离线；
+  避免本机 `HTTP_PROXY` 导致 ffmpeg 的 `httpproxy` 协议被白名单拦截。
+- ffmpeg 输入参数需带 `-allowed_extensions ALL`，否则新版 ffmpeg 会拒绝读取 `.bin` 密钥文件。
 
 ## 🔧 开发指南
 
