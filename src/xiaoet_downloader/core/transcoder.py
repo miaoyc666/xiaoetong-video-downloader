@@ -63,7 +63,10 @@ class VideoTranscoder:
             # 使用ffmpy进行视频合并
             input_file = os.path.join(resource_dir, 'video.m3u8')
             ff = ffmpy.FFmpeg(
-                inputs={input_file: ['-protocol_whitelist', 'crypto,file,http,https,tcp,tls']}, 
+                inputs={input_file: [
+                    '-protocol_whitelist', 'crypto,file,http,https,tcp,tls',
+                    '-allowed_extensions', 'ALL'
+                ]},
                 outputs={output_file: "-c:v copy -c:a copy"}
             )
             

@@ -34,6 +34,8 @@ class VideoResource:
     download_status: DownloadStatus = DownloadStatus.PENDING
     file_path: Optional[str] = None
     error_message: Optional[str] = None
+    # 视频所属专栏 ID（大专栏下为子专栏 ID），用于获取 play_sign
+    product_id: Optional[str] = None
     
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> 'VideoResource':
@@ -56,7 +58,8 @@ class VideoResource:
             'is_available': self.is_available,
             'download_status': self.download_status.value,
             'file_path': self.file_path,
-            'error_message': self.error_message
+            'error_message': self.error_message,
+            'product_id': self.product_id
         }
 
 

@@ -175,3 +175,11 @@ cython_debug/
 
 
 .idea
+download
+logs
+
+# 本地配置（含 cookie 等登录凭证），不要提交
+config.json
+
+# WorkBuddy 工作区数据
+.workbuddy/
